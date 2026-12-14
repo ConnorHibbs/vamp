@@ -1,0 +1,25 @@
+{
+  "name": "vamp",
+  "type": "module",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A template for Vue web apps with Fastify APIs and server backends",
+  "workspaces": [
+    "packages/schemas",
+    "packages/backend",
+    "packages/frontend"
+  ],
+  "scripts": {
+    "dev": "npm run build -w packages/schemas && concurrently -n api,web -c cyan,green \"npm run dev -w packages/backend\" \"npm run dev -w packages/frontend\"",
+    "build": "npm run build -w packages/schemas && npm run build -w packages/frontend && npm run build -w packages/backend",
+    "start": "NODE_ENV=production node packages/backend/dist/server.js",
+    "typecheck": "tsc -w --noEmit || npm run typecheck --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.7.0"
+  }
+}

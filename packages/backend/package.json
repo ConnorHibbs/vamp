@@ -1,0 +1,26 @@
+{
+  "name": "@vamp/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -b",
+    "start": "NODE_ENV=production node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@fastify/type-provider-typebox": "^6.3.1",
+    "@vamp/schemas": "*",
+    "better-sqlite3": "^13.2.0",
+    "fastify": "^5.12.9",
+    "typebox": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
